@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - DisasterAid</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body onload="initDashboard()">
+  <nav class="navbar">
+    <a class="logo" href="index.html">🚨 DisasterAid</a>
+    <button class="menu-btn" id="menuBtn">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2 id="welcomeText">Emergency Dashboard</h2>
+      <p>Use the SOS button only during emergency. Your live location will be shared with volunteers.</p>
+      <button class="btn btn-danger" onclick="sendSOS()">🚨 Send SOS with Live Location</button>
+      <button class="btn btn-success" onclick="registerVolunteer()">🙋 Register / Update Volunteer Location</button>
+      <button class="btn btn-primary" onclick="seedShelters()">🏠 Add Demo Shelters</button>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Emergency Details</h3>
+        <label>Disaster Type</label>
+        <select id="disasterType">
+          <option>Flood</option>
+          <option>Earthquake</option>
+          <option>Accident</option>
+          <option>Fire</option>
+          <option>Medical</option>
+          <option>Other</option>
+        </select>
+        <label>Message</label>
+        <textarea id="sosMessage" placeholder="Example: Water level is increasing near my house..."></textarea>
+      </section>
+
+      <section class="card">
+        <h3>Emergency Chat</h3>
+        <div class="chat-box" id="chatBox"></div>
+        <input class="input" id="chatInput" placeholder="Type emergency message..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+        <button class="btn btn-primary" onclick="sendChatMessage()">Send Message</button>
+      </section>
+    </div>
+
+    <div class="card">
+      <h3>Live Map</h3>
+      <div id="map" class="map"></div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Active SOS Requests</h3>
+        <div class="list" id="sosList"></div>
+      </section>
+
+      <section class="card">
+        <h3>Volunteers & Shelters</h3>
+        <h4>Volunteers</h4>
+        <div class="list" id="volunteerList"></div>
+        <br />
+        <h4>Nearby Shelters</h4>
+        <div class="list" id="shelterList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

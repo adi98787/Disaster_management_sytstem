@@ -1,0 +1,14 @@
+{
+  "name": "real-time-disaster-management-platform",
+  "version": "1.0.0",
+  "description": "Frontend and backend separated project for a real-time disaster management platform.",
+  "private": true,
+  "scripts": {
+    "install:backend": "cd backend && npm install",
+    "start:backend": "cd backend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  },
+  "author": "Aditya Kumar",
+  "license": "MIT"
+}
