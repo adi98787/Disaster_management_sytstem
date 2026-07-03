@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - DisasterAid</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="index.html">🚨 DisasterAid</a>
+    <div class="nav-links show"><a href="index.html">Home</a><a href="login.html">Login</a></div>
+  </nav>
+
+  <form class="form" onsubmit="registerUser(event)">
+    <h2>Create Account</h2>
+    <label>Name</label>
+    <input class="input" name="name" required />
+    <label>Email</label>
+    <input class="input" type="email" name="email" required />
+    <label>Phone</label>
+    <input class="input" name="phone" />
+    <label>Password</label>
+    <input class="input" type="password" name="password" minlength="6" required />
+    <label>Role</label>
+    <select name="role">
+      <option value="citizen">Citizen</option>
+      <option value="volunteer">Volunteer</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Register</button>
+    <p>Already registered? <a href="login.html">Login</a></p>
+  </form>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
